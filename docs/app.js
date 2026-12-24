@@ -125,27 +125,28 @@
     if (state.loading) return;
     state.loading = true;
     moreBtn.hidden = true;
-    fetch('skins.json?page=' + state.page + '&perPage=' + state.perPage + '&q=' + encodeURIComponent(state.query.trim()), { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        state.total = data.total || 0;
-        if (!append) state.skins = [];
-        state.skins = state.skins.concat(data.skins || []);
-        if (!append) {
-          recGrid.innerHTML = (data.skins || []).filter(function (s) { return s.recommended; }).map(cardHtml).join('');
-          Array.prototype.forEach.call(recGrid.querySelectorAll('.skin-card'), bindCard);
-          initCats();
-        }
-        render();
-        state.loading = false;
-        moreBtn.hidden = state.skins.length >= state.total;
-      })
-      .catch(function () {
-        grid.innerHTML = '';
-        empty.hidden = false;
-        empty.querySelector('p').textContent = 'Не удалось загрузить каталог скинов. Обновите страницу.';
-        state.loading = false;
-      });
+    var q = state.query.trim();
+    var url = 'skins.json?page=' + state.page + '&perPage=' + state.perPage +
+      (q ? '&q=' + encodeURIComponent(q) : '') +
+      (state.model !== 'all' ? '&model=' + state.model : '');
+    fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (data) {
+      state.total = data.total || 0;
+      if (!append) state.skins = [];
+      state.skins = state.skins.concat(data.skins || []);
+      if (!append) {
+        recGrid.innerHTML = (data.skins || []).filter(function (s) { return s.recommended; }).map(cardHtml).join('');
+        Array.prototype.forEach.call(recGrid.querySelectorAll('.skin-card'), bindCard);
+        initCats();
+      }
+      render();
+      state.loading = false;
+      moreBtn.hidden = state.skins.length >= state.total;
+    }).catch(function () {
+      grid.innerHTML = '';
+      empty.hidden = false;
+      empty.querySelector('p').textContent = 'Не удалось загрузить каталог скинов. Обновите страницу.';
+      state.loading = false;
+    });
   }
 
   function init() {
