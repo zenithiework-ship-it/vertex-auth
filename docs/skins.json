@@ -1,0 +1,229 @@
+[
+  {
+    "id": "pink-barbie",
+    "title": "PiinkBarbie",
+    "model": "slim",
+    "categories": [
+      "Девушки",
+      "Розовые",
+      "Cute"
+    ],
+    "source": "https://namemc.com/minecraft-skins/profile/PiinkBarbie.2",
+    "image": "skins/pink-barbie.png",
+    "recommended": true
+  },
+  {
+    "id": "senden",
+    "title": "senden",
+    "model": "slim",
+    "categories": [
+      "Девушки",
+      "Cute",
+      "Аниме"
+    ],
+    "source": "https://sr.namemc.com/profile/senden.2",
+    "image": "skins/senden.png",
+    "recommended": true
+  },
+  {
+    "id": "cute-guy",
+    "title": "Cute Guy",
+    "model": "slim",
+    "categories": [
+      "Парни",
+      "Cute",
+      "Аниме"
+    ],
+    "source": "https://namemc.com/minecraft-skins/tag/cute+guy",
+    "image": "skins/cute-guy.png",
+    "recommended": true
+  },
+  {
+    "id": "dreads",
+    "title": "Dreads",
+    "model": "slim",
+    "categories": [
+      "Парни",
+      "Уличный стиль"
+    ],
+    "source": "https://namemc.com/minecraft-skins/tag/boy",
+    "image": "skins/dreads.png",
+    "recommended": true
+  },
+  {
+    "id": "diamond-armor",
+    "title": "Diamond Armor",
+    "model": "classic",
+    "categories": [
+      "Броня",
+      "Алмазные",
+      "Крутые",
+      "Герои"
+    ],
+    "source": "https://namemc.com/minecraft-skins/tag/Diamond--armor",
+    "image": "skins/diamond-armor.png",
+    "recommended": true
+  },
+  {
+    "id": "black-blue-hair",
+    "title": "Black and Blue Hair",
+    "model": "slim",
+    "categories": [
+      "Девушки",
+      "Аниме",
+      "Тёмные"
+    ],
+    "source": "https://namemc.com/minecraft-skins/tag/black-and-blue-hair",
+    "image": "skins/black-blue-hair.png",
+    "recommended": false
+  },
+  {
+    "id": "tdodyt",
+    "title": "TDODYT",
+    "model": "classic",
+    "categories": [
+      "Парни",
+      "Крутые",
+      "Спорт"
+    ],
+    "source": "https://fr-ca.namemc.com/profile/TDODYT.1",
+    "image": "skins/tdodyt.png",
+    "recommended": false
+  },
+  {
+    "id": "slim-boy",
+    "title": "Slim Boy",
+    "model": "slim",
+    "categories": [
+      "Парни",
+      "Аниме",
+      "Крутые"
+    ],
+    "source": "https://namemc.com/minecraft-skins/tag/slim-boy",
+    "image": "skins/slim-boy.png",
+    "recommended": false
+  },
+  {
+    "id": "drip-goku",
+    "title": "Drip Goku",
+    "model": "classic",
+    "categories": [
+      "Аниме",
+      "Мемы",
+      "Герои",
+      "Крутые"
+    ],
+    "source": "https://es.namemc.com/minecraft-skins/tag/drip+goku",
+    "image": "skins/drip-goku.png",
+    "recommended": false
+  },
+  {
+    "id": "front-back-classic",
+    "title": "Classic Hero",
+    "model": "classic",
+    "categories": [
+      "Крутые",
+      "Герои",
+      "Фэнтези"
+    ],
+    "source": "https://namemc.com/skin/bf9b446e77dbaf9e",
+    "image": "skins/front-back-classic.png",
+    "recommended": false
+  },
+  {
+    "id": "front-back-slim",
+    "title": "Night Warrior",
+    "model": "slim",
+    "categories": [
+      "Парни",
+      "Тёмные",
+      "Крутые",
+      "Ниндзя"
+    ],
+    "source": "https://namemc.com/skin/d33cf166d2fefbf2",
+    "image": "skins/front-back-slim.png",
+    "recommended": false
+  },
+  {
+    "id": "avatar-water",
+    "title": "Avatar: Way of Water",
+    "model": "classic",
+    "categories": [
+      "Фэнтези",
+      "Синие",
+      "Герои"
+    ],
+    "source": "https://www.minecraftskins.com/search/skin/alien-t/65/",
+    "image": "skins/avatar-water.png",
+    "recommended": false
+  },
+  {
+    "id": "red-gamer-boy",
+    "title": "Red Cool Gamer Boy",
+    "model": "classic",
+    "categories": [
+      "Парни",
+      "Крутые",
+      "Геймеры",
+      "Красные"
+    ],
+    "source": "https://www.minecraftskins.com/search/skin/es-youtuber/31/",
+    "image": "skins/red-gamer-boy.png",
+    "recommended": false
+  },
+  {
+    "id": "hytale-hype",
+    "title": "Hytale Hype",
+    "model": "classic",
+    "categories": [
+      "Крутые",
+      "Герои",
+      "Фэнтези"
+    ],
+    "source": "https://www.minecraftskins.com/search/mostvotedskin/excited-to-use/2/",
+    "image": "skins/hytale-hype.png",
+    "recommended": false
+  },
+  {
+    "id": "ocean-depths",
+    "title": "Ocean Depths",
+    "model": "classic",
+    "categories": [
+      "Синие",
+      "Океан",
+      "Фэнтези",
+      "Девушки"
+    ],
+    "source": "https://www.minecraftskins.com/search/mostvotedskin/starting/2/",
+    "image": "skins/ocean-depths.png",
+    "recommended": false
+  },
+  {
+    "id": "wolf-steve",
+    "title": "Wolf Steve",
+    "model": "classic",
+    "categories": [
+      "Майнкрафт",
+      "Стив",
+      "Волки",
+      "Мемы"
+    ],
+    "source": "https://www.minecraftskins.com/search/skin/steve-xbox/1/",
+    "image": "skins/wolf-steve.png",
+    "recommended": false
+  },
+  {
+    "id": "herobrine",
+    "title": "Herobrine",
+    "model": "classic",
+    "categories": [
+      "Майнкрафт",
+      "Мемы",
+      "Тёмные",
+      "Герои"
+    ],
+    "source": "https://www.minecraftskins.com/",
+    "image": "skins/herobrine.png",
+    "recommended": false
+  }
+]
