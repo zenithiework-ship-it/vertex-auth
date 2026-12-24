@@ -15,7 +15,7 @@
   }
 
   function cardHtml(s) {
-    var tags = s.categories.slice(0, 4).map(function (c) { return '<span class="tag">' + esc(c) + '</span>'; }).join('');
+    var tags = (s.categories || []).slice(0, 4).map(function (c) { return '<span class="tag">' + esc(c) + '</span>'; }).join('');
     return '<article class="skin-card" tabindex="0" data-id="' + esc(s.id) + '">' +
       '<div class="skin-card-stage"><img src="' + esc(s.image) + '" alt="Скин ' + esc(s.title) + '" loading="lazy"></div>' +
       '<div class="skin-card-meta"><span class="skin-card-name">' + esc(s.title) + '</span>' +
@@ -26,10 +26,10 @@
   function matches(s) {
     var q = state.query.trim().toLowerCase();
     var okModel = state.model === 'all' || s.model === state.model;
-    var okCat = !state.category || s.categories.indexOf(state.category) !== -1;
+    var okCat = !state.category || (s.categories || []).indexOf(state.category) !== -1;
     if (!okModel || !okCat) return false;
     if (!q) return true;
-    var hay = [s.title, s.model].concat(s.categories).join(' ').toLowerCase();
+    var hay = [s.title, s.model].concat(s.categories || []).join(' ').toLowerCase();
     return q.split(/\s+/).every(function (part) { return hay.indexOf(part) !== -1; });
   }
 
@@ -59,10 +59,10 @@
     document.getElementById('modal-image').src = s.image;
     document.getElementById('modal-image').alt = 'Превью скина ' + s.title;
     document.getElementById('modal-title').textContent = s.title;
-    document.getElementById('modal-chips').innerHTML = s.categories.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('');
+    document.getElementById('modal-chips').innerHTML = (s.categories || []).map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('');
     document.getElementById('modal-model').textContent = 'Модель: ' + (s.model === 'slim' ? 'Slim (тонкие руки)' : 'Classic (стандартная)');
     var src = document.getElementById('modal-source');
-    src.href = s.source;
+    src.href = s.source || '#';
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -74,7 +74,7 @@
 
   function initCats() {
     var set = {};
-    state.skins.forEach(function (s) { s.categories.forEach(function (c) { set[c] = (set[c] || 0) + 1; }); });
+    state.skins.forEach(function (s) { (s.categories || []).forEach(function (c) { set[c] = (set[c] || 0) + 1; }); });
     var cats = Object.keys(set).sort(function (a, b) { return set[b] - set[a]; });
     chips.innerHTML = '<button class="chip-btn is-active" type="button" data-cat="">Все</button>' +
       cats.map(function (c) { return '<button class="chip-btn" type="button" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
