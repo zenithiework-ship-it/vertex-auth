@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var state = { skins: [], query: '', category: '', model: 'all' };
+  var state = { skins: [], page: 1, perPage: 24, total: 0, query: '', category: '', model: 'all', loading: false };
   var grid = document.getElementById('skin-grid');
   var recGrid = document.getElementById('recommended-grid');
   var chips = document.getElementById('category-chips');
@@ -8,6 +8,7 @@
   var modelSel = document.getElementById('skin-model');
   var empty = document.getElementById('skin-empty');
   var count = document.getElementById('skin-count');
+  var moreBtn = document.getElementById('skin-more');
   var modal = document.getElementById('skin-modal');
 
   function esc(s) {
@@ -39,6 +40,7 @@
     empty.hidden = list.length !== 0;
     count.textContent = list.length + ' ' + plural(list.length, ['скин', 'скина', 'скинов']);
     Array.prototype.forEach.call(grid.querySelectorAll('.skin-card'), bindCard);
+    moreBtn.hidden = state.skins.length >= state.total || state.loading;
   }
 
   function plural(n, forms) {
@@ -63,6 +65,11 @@
     document.getElementById('modal-model').textContent = 'Модель: ' + (s.model === 'slim' ? 'Slim (тонкие руки)' : 'Classic (стандартная)');
     var src = document.getElementById('modal-source');
     src.href = s.source || '#';
+    var stage = document.getElementById('modal-3d');
+    if (stage) {
+      stage.innerHTML = '<canvas id="skin-3d-canvas" width="320" height="320"></canvas>';
+      try { initSkin3D(s.image, s.model || 'classic'); } catch (e) { stage.innerHTML = '<p class="muted">3D-превью недоступно.</p>'; }
+    }
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -70,6 +77,33 @@
   function closeModal() {
     modal.hidden = true;
     document.body.style.overflow = '';
+  }
+
+  function initSkin3D(imageUrl, model) {
+    var canvas = document.getElementById('skin-3d-canvas');
+    if (!canvas || typeof THREE === 'undefined') return;
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(45, 1,0.1, 1000);
+    camera.position.set(0, 1.6, 3.2);
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    renderer.setSize(320, 320);
+    var light = new THREE.DirectionalLight(0xffffff,1.2);
+    light.position.set(2, 4, 3);
+    scene.add(light);
+    scene.add(new THREE.AmbientLight(0x888888, 0.6));
+    var tex = new THREE.TextureLoader().load(imageUrl);
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
+    var material = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
+    var box = new THREE.BoxGeometry(1, 2, 0.5);
+    var mesh = new THREE.Mesh(box, material);
+    scene.add(mesh);
+    var animate = function () {
+      requestAnimationFrame(animate);
+      mesh.rotation.y +=005;
+      renderer.render(scene, camera);
+    };
+    animate();
   }
 
   function initCats() {
@@ -87,26 +121,44 @@
     });
   }
 
+  function loadSkins(append) {
+    if (state.loading) return;
+    state.loading = true;
+    moreBtn.hidden = true;
+    fetch('skins.json?page=' + state.page + '&perPage=' + state.perPage + '&q=' + encodeURIComponent(state.query.trim()), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        state.total = data.total || 0;
+        if (!append) state.skins = [];
+        state.skins = state.skins.concat(data.skins || []);
+        if (!append) {
+          recGrid.innerHTML = (data.skins || []).filter(function (s) { return s.recommended; }).map(cardHtml).join('');
+          Array.prototype.forEach.call(recGrid.querySelectorAll('.skin-card'), bindCard);
+          initCats();
+        }
+        render();
+        state.loading = false;
+        moreBtn.hidden = state.skins.length >= state.total;
+      })
+      .catch(function () {
+        grid.innerHTML = '';
+        empty.hidden = false;
+        empty.querySelector('p').textContent = 'Не удалось загрузить каталог скинов. Обновите страницу.';
+        state.loading = false;
+      });
+  }
+
   function init() {
-    fetch('skins.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (data) {
-      state.skins = data;
-      recGrid.innerHTML = data.filter(function (s) { return s.recommended; }).map(cardHtml).join('');
-      Array.prototype.forEach.call(recGrid.querySelectorAll('.skin-card'), bindCard);
-      initCats();
-      render();
-    }).catch(function () {
-      grid.innerHTML = '';
-      empty.hidden = false;
-      empty.querySelector('p').textContent = 'Не удалось загрузить каталог скинов. Обновите страницу.';
-    });
-    input.addEventListener('input', function () { state.query = input.value; render(); });
-    modelSel.addEventListener('change', function () { state.model = modelSel.value; render(); });
-    document.getElementById('skin-search-btn').addEventListener('click', function () { state.query = input.value; render(); });
+    loadSkins(false);
+    input.addEventListener('input', function () { state.query = input.value; state.page = 1; loadSkins(false); });
+    modelSel.addEventListener('change', function () { state.model = modelSel.value; state.page = 1; loadSkins(false); });
+    document.getElementById('skin-search-btn').addEventListener('click', function () { state.query = input.value; state.page = 1; loadSkins(false); });
     document.getElementById('skin-reset').addEventListener('click', function () {
-      input.value = ''; state.query = ''; state.category = ''; state.model = 'all'; modelSel.value = 'all';
+      input.value = ''; state.query = ''; state.category = ''; state.model = 'all'; modelSel.value = 'all'; state.page = 1;
       Array.prototype.forEach.call(chips.querySelectorAll('.chip-btn'), function (b) { b.classList.toggle('is-active', b.getAttribute('data-cat') === ''); });
-      render();
+      loadSkins(false);
     });
+    moreBtn.addEventListener('click', function () { state.page++; loadSkins(true); });
     document.querySelectorAll('[data-close-modal]').forEach(function (el) { el.addEventListener('click', closeModal); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
   }
