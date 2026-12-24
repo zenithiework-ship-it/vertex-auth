@@ -73,7 +73,7 @@ function makePng(width, height, rgba) {
 }
 
 function buildMultipart(parts) {
-  const boundary = '----VertexAuthTest' + crypto.randomBytes(10).toString('hex');
+  const boundary = '----ZenithieLauncherTest' + crypto.randomBytes(10).toString('hex');
   const chunks = [];
   for (const part of parts) {
     let header = `--${boundary}\r\nContent-Disposition: form-data; name="${part.name}"`;
@@ -111,8 +111,8 @@ function getSetCookies(res) {
 
 function extractSessionCookie(res) {
   for (const raw of getSetCookies(res)) {
-    const match = /(?:^|,\s*)vertex_session=([^;,\s]+)/.exec(raw);
-    if (match && match[1]) return { cookie: `vertex_session=${match[1]}`, raw };
+    const match = /(?:^|,\s*)zenithie_session=([^;,\s]+)/.exec(raw);
+    if (match && match[1]) return { cookie: `zenithie_session=${match[1]}`, raw };
   }
   return null;
 }
@@ -178,7 +178,7 @@ async function launchServer(port, dataDir) {
 }
 
 async function main() {
-  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'vertex-auth-test-'));
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'zenithie-launcher-test-'));
   const dataDir = path.join(tmpRoot, 'data');
   const state = { base: '', passed: 0 };
   let proc = null;
@@ -282,8 +282,8 @@ async function main() {
         const { res, json } = await api('GET', apiPath);
         assert.equal(res.status, 200);
         assert.deepEqual(json.meta, {
-          serverName: 'Vertex Auth',
-          implementationName: 'VertexAuth',
+          serverName: 'Zenithie Launcher',
+          implementationName: 'ZenithieLauncher',
           implementationVersion: '1.0.0'
         });
         assert.deepEqual(json.skinDomains, ['localhost', '127.0.0.1']);
@@ -297,7 +297,7 @@ async function main() {
       const page = await fetch(state.base + '/');
       const html = await page.text();
       assert.equal(page.status, 200);
-      assert.ok(html.includes('Vertex'));
+      assert.ok(html.includes('Zenithie Launcher'));
       assert.ok(html.includes('href="/register"'));
       assert.ok(html.includes('href="/login"'));
       assert.ok(html.includes('href="/skins"'));
@@ -330,7 +330,7 @@ async function main() {
         const res = await fetch(state.base + route);
         const html = await res.text();
         assert.equal(res.status, 200, `${route} should be 200`);
-        assert.ok(html.includes('Vertex'), `${route} should contain brand`);
+        assert.ok(html.includes('Zenithie Launcher'), `${route} should contain brand`);
         assert.ok(html.includes(marker), `${route} should contain "${marker}"`);
         assert.ok(html.includes('href="/faq"'), `${route} should have new nav`);
       }

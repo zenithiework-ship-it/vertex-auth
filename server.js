@@ -5,10 +5,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const SERVER_NAME = 'Vertex Auth';
-const IMPLEMENTATION_NAME = 'VertexAuth';
+const SERVER_NAME = 'Zenithie Launcher';
+const IMPLEMENTATION_NAME = 'ZenithieLauncher';
 const IMPLEMENTATION_VERSION = '1.0.0';
-const SESSION_COOKIE = 'vertex_session';
+const SESSION_COOKIE = 'zenithie_session';
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const JOIN_TTL_MS = 5 * 60 * 1000;
 const MAX_TEXTURE_BYTES = 1024 * 1024;
@@ -166,7 +166,7 @@ function verifyPasswordRecord(password, user) {
 
 function dummyScrypt(password) {
   try {
-    if (!DUMMY_HASH) DUMMY_HASH = scryptHash('vertex-auth-dummy-password', DUMMY_SALT);
+    if (!DUMMY_HASH) DUMMY_HASH = scryptHash('zenithie-dummy-password', DUMMY_SALT);
     crypto.scryptSync(String(password || 'x'), DUMMY_SALT, 64, SCRYPT_OPTIONS);
   } catch {}
 }
@@ -922,8 +922,8 @@ function createApp(options = {}) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeHtml(title)} — Vertex</title>
-  <meta name="description" content="Vertex — система скинов и авторизация Minecraft: аккаунты, скины, плащи, Yggdrasil-совместимый API и authlib-injector.">
+  <title>${escapeHtml(title)} — Zenithie Launcher</title>
+  <meta name="description" content="Zenithie Launcher — система скинов и авторизация Minecraft: аккаунты, скины, плащи, Yggdrasil-совместимый API и authlib-injector.">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/assets/app.js" defer></script>
@@ -931,9 +931,9 @@ function createApp(options = {}) {
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Vertex — на главную">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" role="img" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6fed"></rect><path d="M8 9h4.6l3.4 9.2L19.4 9H24l-6.2 15h-3.6L8 9z" fill="#ffffff"></path></svg></span>
-        <span class="brand-text">Vertex</span>
+      <a class="brand" href="/" aria-label="Zenithie Launcher — на главную">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" role="img" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#e6e9ed" stroke="#9aa1ab" stroke-width="1.5"></circle><path d="M10.5 9.5h11v3.5l-6 6h6V22.5h-11V19l6-6h-6z" fill="#4d5560"></path></svg></span>
+        <span class="brand-text">Zenithie Launcher</span>
       </a>
       <nav class="nav" aria-label="Основная навигация">${nav}</nav>
       <div class="header-account">${account}</div>
@@ -945,7 +945,7 @@ ${content}
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand brand-footer" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6fed"></rect><path d="M8 9h4.6l3.4 9.2L19.4 9H24l-6.2 15h-3.6L8 9z" fill="#ffffff"></path></svg></span><span class="brand-text">Vertex</span></a>
+        <a class="brand brand-footer" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#e6e9ed" stroke="#9aa1ab" stroke-width="1.5"></circle><path d="M10.5 9.5h11v3.5l-6 6h6V22.5h-11V19l6-6h-6z" fill="#4d5560"></path></svg></span><span class="brand-text">Zenithie Launcher</span></a>
         <p>Система скинов и авторизация Minecraft для игроков, лаунчеров и серверов. Аккаунты, скины, плащи и Yggdrasil-совместимый API.</p>
       </div>
       <div class="footer-col">
@@ -964,7 +964,7 @@ ${content}
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>© 2026 Vertex · Альтернативные сервисы Minecraft</p>
+      <p>© 2026 Zenithie Launcher · Альтернативные сервисы Minecraft</p>
     </div>
   </footer>
 </body>
@@ -985,7 +985,7 @@ ${content}
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Альтернативные сервисы Minecraft</p>
           <h1>Система скинов и авторизация <span class="gradient-text">для игроков и разработчиков</span></h1>
-          <p class="lead">Vertex — это аккаунт, скин и плащ для Minecraft в одном месте. Выберите свой ник, загрузите скин и играйте с ним в одиночной игре, с друзьями и на серверах.</p>
+          <p class="lead">Zenithie Launcher — это аккаунт, скин и плащ для Minecraft в одном месте. Выберите свой ник, загрузите скин и играйте с ним в одиночной игре, с друзьями и на серверах.</p>
           <div class="hero-actions">${primary}</div>
           <ul class="hero-points" aria-label="Возможности сервиса">
             <li>Любые версии Minecraft</li>
@@ -1022,7 +1022,7 @@ ${content}
         <div class="section-head">
           <p class="eyebrow">Для кого это</p>
           <h2>Один аккаунт — для игры, друзей и серверов</h2>
-          <p>Vertex работает как с официальными, так и с неофициальными скинами, а все нужные данные отдаёт через открытый API.</p>
+          <p>Zenithie Launcher работает как с официальными, так и с неофициальными скинами, а все нужные данные отдаёт через открытый API.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card">
@@ -1033,7 +1033,7 @@ ${content}
           <article class="feature-card">
             <span class="feature-icon icon-key" aria-hidden="true"></span>
             <h3>Для игры с друзьями</h3>
-            <p>Vertex одинаково хорошо работает с официальными и неофициальными скинами. Играйте с друзьями на любой версии Minecraft.</p>
+            <p>Zenithie Launcher одинаково хорошо работает с официальными и неофициальными скинами. Играйте с друзьями на любой версии Minecraft.</p>
           </article>
           <article class="feature-card">
             <span class="feature-icon icon-shield" aria-hidden="true"></span>
@@ -1047,9 +1047,9 @@ ${content}
     <section class="section section-soft" id="why">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Почему Vertex</p>
-          <h2>Почему стоит использовать систему скинов Vertex</h2>
-          <p>Vertex — удобная альтернатива официальным сервисам с понятным интерфейсом и открытым API.</p>
+          <p class="eyebrow">Почему Zenithie Launcher</p>
+          <h2>Почему стоит использовать систему скинов Zenithie Launcher</h2>
+          <p>Zenithie Launcher — удобная альтернатива официальным сервисам с понятным интерфейсом и открытым API.</p>
         </div>
         <div class="feature-grid feature-grid-wide">
           <article class="feature-card">
@@ -1076,7 +1076,7 @@ ${content}
       <div class="container">
         <div class="launcher-panel">
           <div class="section-head align-left">
-            <p class="eyebrow">Для Vertex Launcher</p>
+            <p class="eyebrow">Для Zenithie Launcher</p>
             <h2>Подключение за три шага</h2>
             <p>API-root связывает лаунчер с вашим аккаунтом. После входа authlib-injector подставит скин и плащ в игру.</p>
           </div>
@@ -1091,7 +1091,7 @@ ${content}
             </li>
             <li>
               <span class="step-num">3</span>
-              <div><h3>Войдите в игру</h3><p>Введите логин и пароль от аккаунта Vertex. Скин появится в игре автоматически.</p></div>
+              <div><h3>Войдите в игру</h3><p>Введите логин и пароль от аккаунта Zenithie Launcher. Скин появится в игре автоматически.</p></div>
             </li>
           </ol>
           <div class="launcher-actions">
@@ -1107,7 +1107,7 @@ ${content}
       <div class="container cta-inner">
         <div>
           <h2>Готовы начать?</h2>
-          <p>Создайте аккаунт Vertex и загрузите свой первый скин прямо сейчас.</p>
+          <p>Создайте аккаунт Zenithie Launcher и загрузите свой первый скин прямо сейчас.</p>
         </div>
         <a class="btn btn-primary" href="${user ? '/profile' : '/register'}">${user ? 'Открыть профиль' : 'Создать аккаунт'}</a>
       </div>
@@ -1170,7 +1170,7 @@ ${content}
         <div class="page-head">
           <div>
             <p class="eyebrow">Каталог скинов</p>
-            <h1>Скины игроков Vertex</h1>
+            <h1>Скины игроков Zenithie Launcher</h1>
             <p class="page-lead">Публичный каталог загруженных скинов. Найдите игрока по нику и посмотрите его скин.</p>
           </div>
           <div class="page-head-badge"><span class="chip">${total} ${total === 1 ? 'скин' : 'скинов'}</span></div>
@@ -1202,7 +1202,7 @@ ${content}
           <div>
             <p class="eyebrow">Загрузки</p>
             <h1>Скины в Minecraft через authlib-injector</h1>
-            <p class="page-lead">Чтобы скин и плащ появились в игре, лаунчер запускает Minecraft с authlib-injector и указывает на API-root Vertex.</p>
+            <p class="page-lead">Чтобы скин и плащ появились в игре, лаунчер запускает Minecraft с authlib-injector и указывает на API-root Zenithie Launcher.</p>
           </div>
         </div>
         <div class="download-grid">
@@ -1212,11 +1212,11 @@ ${content}
             <div class="form-actions">
               <a class="btn btn-primary" href="https://github.com/yushijinhun/authlib-injector/releases" target="_blank" rel="noopener noreferrer">Скачать authlib-injector</a>
             </div>
-            <p class="field-hint">В поставке Vertex Launcher файл <code>authlib-injector.jar</code> уже лежит в папке <code>jars</code> и подключается автоматически.</p>
+            <p class="field-hint">В поставке Zenithie Launcher файл <code>authlib-injector.jar</code> уже лежит в папке <code>jars</code> и подключается автоматически.</p>
           </article>
           <article class="panel download-card">
-            <div class="panel-head"><h2>Vertex Launcher</h2><span class="chip chip-soft">Лаунчер</span></div>
-            <p class="panel-text">В лаунчере откройте страницу аккаунтов, нажмите «Add Vertex» и укажите API-root, логин и пароль от аккаунта на этом сайте.</p>
+            <div class="panel-head"><h2>Zenithie Launcher</h2><span class="chip chip-soft">Лаунчер</span></div>
+            <p class="panel-text">В лаунчере откройте страницу аккаунтов, нажмите «Add Zenithie Launcher» и укажите API-root, логин и пароль от аккаунта на этом сайте.</p>
             <p class="field-caption">API-root</p>
             <div class="code-row">
               <code id="dl-api-root">${escapeHtml(apiRoot)}</code>
@@ -1228,8 +1228,8 @@ ${content}
           <h2>Ручной запуск (любой другой лаунчер)</h2>
           <ol class="steps steps-vertical">
             <li><span class="step-num">1</span><div><h3>Добавьте агент</h3><p>В JVM-аргументах укажите <code>-javaagent:authlib-injector.jar=${escapeHtml(apiRoot)}</code>.</p></div></li>
-            <li><span class="step-num">2</span><div><h3>Войдите в игру</h3><p>Введите логин и пароль от аккаунта Vertex — токен будет проверен на нашем сервере.</p></div></li>
-            <li><span class="step-num">3</span><div><h3>Готово</h3><p>Игра запросит профиль и текстуры у Vertex, и скин с плащом появятся на персонаже.</p></div></li>
+            <li><span class="step-num">2</span><div><h3>Войдите в игру</h3><p>Введите логин и пароль от аккаунта Zenithie Launcher — токен будет проверен на нашем сервере.</p></div></li>
+            <li><span class="step-num">3</span><div><h3>Готово</h3><p>Игра запросит профиль и текстуры у Zenithie Launcher, и скин с плащом появятся на персонаже.</p></div></li>
           </ol>
         </div>
       </div>
@@ -1259,14 +1259,14 @@ ${content}
           <div>
             <p class="eyebrow">Для серверов</p>
             <h1>Авторизация и скины для вашего сервера</h1>
-            <p class="page-lead">Vertex даёт серверу готовую авторизацию игроков и систему скинов: без собственного AuthMe и лишних плагинов.</p>
+            <p class="page-lead">Zenithie Launcher даёт серверу готовую авторизацию игроков и систему скинов: без собственного AuthMe и лишних плагинов.</p>
           </div>
         </div>
         <div class="feature-grid">
           <article class="feature-card">
             <span class="feature-icon icon-shield" aria-hidden="true"></span>
             <h3>Авторизация игроков</h3>
-            <p>Игроки заходят на сервер под своими аккаунтами Vertex. Сервер проверяет вход через join/hasJoined.</p>
+            <p>Игроки заходят на сервер под своими аккаунтами Zenithie Launcher. Сервер проверяет вход через join/hasJoined.</p>
           </article>
           <article class="feature-card">
             <span class="feature-icon icon-skin" aria-hidden="true"></span>
@@ -1302,14 +1302,14 @@ ${content}
 
   function renderFaqPage(user) {
     const items = [
-      ['Что такое Vertex?', 'Vertex — альтернативный сервис Minecraft: аккаунты, скины, плащи и Yggdrasil-совместимый API для авторизации в игре.'],
+      ['Что такое Zenithie Launcher?', 'Zenithie Launcher — альтернативный сервис Minecraft: аккаунты, скины, плащи и Yggdrasil-совместимый API для авторизации в игре.'],
       ['Сколько стоит сервис?', 'Регистрация, скины, плащи и API полностью бесплатны.'],
       ['Как зарегистрироваться?', 'Нажмите «Регистрация», укажите имя пользователя (3–16 латинских букв, цифр или подчёркиваний), пароль от 6 символов и повторите пароль.'],
       ['Как загрузить скин?', 'Откройте профиль после входа: выберите PNG-файл 64×64 или 64×32 пикселя, укажите модель classic или slim и нажмите «Загрузить скин».'],
-      ['Почему скин не виден в игре?', 'Убедитесь, что лаунчер передаёт authlib-injector с API-root этого сайта и что вы вошли в игру под аккаунтом Vertex.'],
+      ['Почему скин не виден в игре?', 'Убедитесь, что лаунчер передаёт authlib-injector с API-root этого сайта и что вы вошли в игру под аккаунтом Zenithie Launcher.'],
       ['Какие версии Minecraft поддерживаются?', 'Любые версии, совместимые с authlib-injector; старые версии можно подключить через legacy-режим лаунчера.'],
       ['Можно ли менять скин и плащ?', 'Да, в профиле можно загрузить новый файл или удалить скин. Изменения сразу отображаются в API.'],
-      ['Можно ли использовать Vertex на своём сервере?', 'Да, откройте страницу «Для серверов»: API-root и список эндпоинтов помогут подключить авторизацию и скины.']
+      ['Можно ли использовать Zenithie Launcher на своём сервере?', 'Да, откройте страницу «Для серверов»: API-root и список эндпоинтов помогут подключить авторизацию и скины.']
     ];
     const list = items.map(([q, a]) => `<details class="faq-item"><summary>${escapeHtml(q)}</summary><div class="faq-body"><p>${escapeHtml(a)}</p></div></details>`).join('');
     const content = `
@@ -1340,7 +1340,7 @@ ${content}
     <section class="auth-section">
       <div class="container auth-container">
         <div class="auth-card">
-          <p class="eyebrow">${isRegister ? 'Новый аккаунт Vertex Auth' : 'Личный кабинет Vertex Auth'}</p>
+          <p class="eyebrow">${isRegister ? 'Новый аккаунт Zenithie Launcher' : 'Личный кабинет Zenithie Launcher'}</p>
           <h1>${isRegister ? 'Создайте аккаунт' : 'Войдите в аккаунт'}</h1>
           <p class="auth-lead">${isRegister ? 'Один аккаунт — для сайта, лаунчера и игры. После регистрации вы сразу попадёте в профиль.' : 'Используйте имя пользователя и пароль, указанные при регистрации. Регистр букв в имени не важен.'}</p>
           ${renderAlert('error', error)}
